@@ -1,4 +1,7 @@
-//! ARBITRU core: the `Game` trait, a reference game, perft-style counters and the `.arb` v0 header.
+//! ARBITRU core: the `Game` trait, reference games, perft-style counters and the `.arb` v0 header.
+
+pub mod draughts;
+pub mod trick;
 
 /// One of the two sides.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -66,6 +69,26 @@ pub fn count_outcomes<G: Game>(g: &G) -> (u64, u64, u64) {
         total = (total.0 + c.0, total.1 + c.1, total.2 + c.2);
     }
     total
+}
+
+/// Play a game to the end with a seeded xorshift generator (deterministic, no dependencies).
+/// Stops after `max_plies` moves; returns the final position and the moves played.
+pub fn play_random<G: Game>(mut g: G, seed: u64, max_plies: usize) -> (G, Vec<G::Move>) {
+    let mut state = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+    let mut line = Vec::new();
+    while line.len() < max_plies && g.outcome().is_none() {
+        let moves = g.moves();
+        if moves.is_empty() {
+            break;
+        }
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        let m = moves[(state % moves.len() as u64) as usize];
+        g.apply(m);
+        line.push(m);
+    }
+    (g, line)
 }
 
 const LINES: [[usize; 3]; 8] = [
