@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arbitru.chiuta.ro/sitemap.xml
