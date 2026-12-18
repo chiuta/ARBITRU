@@ -44,6 +44,8 @@ Checked locally on 2026-12-18 with Rust 1.97.0 (stable):
 - `cargo test --workspace` — passes
 - `cargo audit` — passes (0 vulnerabilities), see "Audit dependențe / Dependency audit" below; Dependabot also watches Cargo and GitHub Actions dependencies weekly.
 
+Page quality, measured with Lighthouse 12.8.2 on `index.html` on 2026-12-18 (mobile emulation, throttled 4G, local server without compression): **Performance 97 · Accessibility 100 · Best practices 100 · SEO 92**. The only failed audit is `robots-txt`: the strict CSP (`default-src 'none'`, no `connect-src`) keeps Lighthouse from downloading `robots.txt`; the CSP was not relaxed to improve the score. The same numbers are shown in the app's "Quality and security" dialog (`index.html?calitate` or `#calitate`).
+
 Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
 
 ## Audit dependențe / Dependency audit
