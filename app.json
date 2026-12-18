@@ -1,8 +1,66 @@
 {
-  "name": "arbitru",
+  "schema": 1,
   "slug": "arbitru",
+  "name": "ARBITRU — Universal rules engine for board, card, dice and puzzle games, with a declarative rule language",
   "version": "0.1.0-alpha.1",
   "updated": "2026-11-22",
-  "repository": "https://github.com/chiuta/arbitru",
-  "url": "https://arbitru.chiuta.ro/"
+  "description": "Universal rules engine for board, card, dice and puzzle games, with a declarative rule language",
+  "egress": [],
+  "permissions": [
+    "clipboard",
+    "localStorage"
+  ],
+  "storageKeys": [],
+  "sizeBytes": 246489,
+  "sha256": "831cc28717fa72fefa36a2f48cf70d38f2083bac90b42a471bee0e3f6d2f6bd2",
+  "csp": {
+    "present": true,
+    "directives": {
+      "default-src": "'none'",
+      "script-src": "sha256×4",
+      "style-src": "sha256×2",
+      "img-src": "data:",
+      "base-uri": "'none'",
+      "form-action": "'none'",
+      "upgrade-insecure-requests": "''"
+    },
+    "scriptInline": "hash",
+    "connect": "'none'"
+  },
+  "features": {
+    "export": false,
+    "import": false,
+    "i18n": [
+      "ro",
+      "en",
+      "fr",
+      "it",
+      "es",
+      "pt",
+      "hu",
+      "de"
+    ],
+    "pwa": {
+      "manifest": false,
+      "serviceWorker": false
+    },
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "kit": {
+    "version": "1.8.3",
+    "modules": [
+      "core",
+      "store",
+      "view",
+      "a11y",
+      "share"
+    ]
+  },
+  "selfSerializing": false
 }
